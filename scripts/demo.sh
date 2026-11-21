@@ -170,6 +170,12 @@ case "${1:-}" in
            kubectl -n agentgateway-system logs -f -l gateway.networking.k8s.io/gateway-name=agentgateway-proxy --tail=5 ;;
   guardlog) title "Llama Guard decisions"
            kubectl -n ai logs -f deploy/llama-guard --tail=5 ;;
+  ui)      title "agentgateway's own UI (read-only on Kubernetes: the config comes from git). Ctrl-C to stop"
+           # The UI lives in the proxy pod on localhost:15000 and isn't a Service, so: port-forward.
+           echo "${DIM}\$ kubectl -n agentgateway-system port-forward deploy/agentgateway-proxy 15000${R}"
+           echo "http://localhost:15000/ui/"
+           (sleep 2; open http://localhost:15000/ui/) &
+           kubectl -n agentgateway-system port-forward deploy/agentgateway-proxy 15000 >/dev/null ;;
   *) cat <<EOF
 ${B}agentgateway demos${R}            (prompts are optional, defaults are sensible)
 
@@ -206,6 +212,7 @@ ${B}agentgateway demos${R}            (prompts are optional, defaults are sensib
  ${B}Watch${R}
    logs                          gateway access log
    guardlog                      Llama Guard PASS / BLOCK
+   ui                            agentgateway's UI: listeners, routes, policies, CEL playground
    http://grafana.localhost      tokens per user/model, blocks, 429s, latency
 EOF
 esac

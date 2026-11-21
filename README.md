@@ -32,6 +32,7 @@ Needs: Docker (12 GB+ memory), k3d, helm, kubectl, jq, and the [Ollama app](http
 | http://kagent.localhost, http://agents.localhost | demo 4: agents (kagent UI, A2A endpoints) |
 | http://litellm.localhost | demo 5: LiteLLM, for comparison |
 | http://shop.localhost | demo 6: the app the fixer agent repairs (after `demo.sh break`) |
+| http://localhost:15000/ui/ | agentgateway's own UI, via `./scripts/demo.sh ui` (a port-forward: it isn't a Service) |
 
 All of them are OpenAI-compatible: `POST /v1/chat/completions`. Any OpenAI SDK or chat UI works with
 `base_url=http://api.localhost/v1` and `api_key=sk-alice`.
