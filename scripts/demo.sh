@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."        # repo root, so demos/... paths work from any dir
 
 B=$'\e[1m'; DIM=$'\e[2m'; RED=$'\e[31m'; GRN=$'\e[32m'; YEL=$'\e[33m'; CYN=$'\e[36m'; R=$'\e[0m'
 HDR="${TMPDIR:-/tmp}/agw-headers"
-Q_DEFAULT="Who is the coolest Pokémon, and why? Pick one."
+Q_DEFAULT="Is a hot dog a sandwich?"
 
 # ask HOST PROMPT [MODEL] [API_KEY]
 ask() {
