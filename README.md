@@ -1,6 +1,6 @@
 # agent-gateway
 
-Demo infrastructure for a talk on **agentgateway**: LLM traffic, agents (kagent, A2A, MCP), and how it compares with LiteLLM.
+Demo infrastructure for a talk on **agentgateway**: LLM traffic and agents (kagent, A2A, MCP).
 Everything runs on one MacBook: a local Kubernetes cluster (k3d), deployed by Argo CD from this repo, with
 AI models served by Ollama natively on the Mac (Apple GPU).
 
@@ -30,7 +30,6 @@ Needs: Docker (12 GB+ memory), k3d, helm, kubectl, jq, and the [Ollama app](http
 | http://pirate.localhost, http://brief.localhost | demo 2: prompt rewrites |
 | http://api.localhost | demo 3: the company endpoint (API key needed) |
 | http://kagent.localhost, http://agents.localhost | demo 4: agents (kagent UI, A2A endpoints) |
-| http://litellm.localhost | demo 5: LiteLLM, for comparison |
 | http://shop.localhost | demo 6: the app the fixer agent repairs (after `demo.sh break`) |
 | http://localhost:15000/ui/ | agentgateway's own UI, via `./scripts/demo.sh ui` (a port-forward: it isn't a Service) |
 
@@ -106,14 +105,6 @@ Their tool calls go through agentgateway too (`tools.yaml`), with the same key: 
 every call is in the access log with `user=` and `gen_ai.tool.name=`. The gateway also decides which tools
 each agent may call (`tools-per-agent`); anything else is "Unknown tool", the agent doesn't even see it. Chat with them in the
 UI at http://kagent.localhost.
-
-### 5. LiteLLM, for comparison (`demos/05-litellm`)
-```bash
-./scripts/demo.sh litellm        # the same question via agentgateway and via LiteLLM
-```
-LiteLLM does demo 1's job (`fast`/`smart` aliases in front of the same Ollama) from its own `config.yaml`.
-Notice the `model` in the answer: agentgateway reports the real model (`qwen2.5:7b`), LiteLLM the alias
-(`smart`). agentgateway only routes to LiteLLM here; it doesn't see tokens on this route.
 
 ### 6. An agent that fixes things (`demos/04-agents/fixer.yaml`, `demos/06-fix`)
 ```bash

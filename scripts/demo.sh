@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."        # repo root, so demos/... paths work from any dir
 
 B=$'\e[1m'; DIM=$'\e[2m'; RED=$'\e[31m'; GRN=$'\e[32m'; YEL=$'\e[33m'; CYN=$'\e[36m'; R=$'\e[0m'
 HDR="${TMPDIR:-/tmp}/agw-headers"
-Q_DEFAULT="Explain what a Kubernetes pod is."
+Q_DEFAULT="Who is the coolest Pokémon, and why? Pick one."
 
 # ask HOST PROMPT [MODEL] [API_KEY]
 ask() {
@@ -163,9 +163,6 @@ case "${1:-}" in
              printf '%s ' "${GRN}ok${R}"
            done
            echo "${DIM}The bucket refills within a minute; until then the fixer agent's own tool calls are refused too.${R}"; echo ;;
-  litellm) title "Same question, same Ollama: agentgateway (llm.localhost) vs LiteLLM (litellm.localhost)"
-           ask llm.localhost "${2:-$Q_DEFAULT}" smart
-           ask litellm.localhost "${2:-$Q_DEFAULT}" smart ;;
   logs)    title "Gateway access log (one line per request: user, model, tokens, guard decisions)"
            kubectl -n agentgateway-system logs -f -l gateway.networking.k8s.io/gateway-name=agentgateway-proxy --tail=5 ;;
   guardlog) title "Llama Guard decisions"
@@ -205,9 +202,6 @@ ${B}agentgateway demos${R}            (prompts are optional, defaults are sensib
    fix                           the fixer agent finds it and rolls the deployment back
    escape                        the fixer's key may roll back, but not delete: the gateway says no
    flood                         the fixer calls a tool in a loop: 30 requests/min, then refused
-
- ${B}5. LiteLLM, for comparison${R}      litellm.localhost
-   litellm [prompt]              same question via agentgateway and via LiteLLM
 
  ${B}Watch${R}
    logs                          gateway access log
