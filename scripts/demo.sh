@@ -39,7 +39,8 @@ a2a() {
   body=$(jq -nc --arg p "$2" --arg id "$(uuidgen)" \
     '{jsonrpc:"2.0", id:1, method:"message/send", params:{message:{role:"user", messageId:$id, parts:[{kind:"text", text:$p}]}}}')
   echo "${DIM}\$ curl $url -d '$body'${R}"
-  curl -s "$url" -H 'Content-Type: application/json' -d "$body" | jq -r --arg y "$YEL" --arg d "$DIM" --arg r "$R" '
+  local out; out=$(curl -s "$url" -H 'Content-Type: application/json' -d "$body")
+  echo "$out" | jq -r --arg y "$YEL" --arg d "$DIM" --arg r "$R" '
     if .error then "error: \(.error.message)" else
       (.result.history[]? | select(.role == "agent") | .parts[] | (.data // {})
         | if .name and .args then "\($y)-> calls \(.name | sub("^kagent__NS__"; "")): \(.args | tostring)\($r)"
@@ -47,6 +48,9 @@ a2a() {
           else empty end),
       "", (.result.artifacts[]?.parts[]?.text // empty)
     end' | fold -s -w 100
+  # kagent keeps every run as a chat session (contextId): the same steps, browsable in its UI.
+  local sid; sid=$(echo "$out" | jq -r '.result.contextId // empty')
+  [[ -n $sid ]] && echo "${CYN}kagent UI: http://kagent.localhost/agents/kagent/$1/chat/$sid${R}"
   echo
 }
 
